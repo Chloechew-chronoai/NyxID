@@ -403,7 +403,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Check repository limits for the Claude directory
         run: python3 scripts/validate-claude-plugin.py --repo-only
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         if: env.PACKAGE_CHANGED == 'true'
         with:
           node-version-file: .node-version
@@ -436,7 +436,7 @@ jobs:
         working-directory: integrations/oracle/cdp-worker
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
       - run: npm install --ignore-scripts --no-package-lock --no-audit --no-fund
@@ -725,7 +725,7 @@ jobs:
           MACHINE_TEST_SECCOMP: /tmp/nyxid-machine-deny-mount.json
           UPDATER_E2E_IMAGE: nyxid-machine-updater-e2e:local
         run: sh cli/tests/machine_updater_e2e.sh
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
       - name: Install command-rendering dependencies
@@ -771,7 +771,7 @@ jobs:
           --log-file "$RUNNER_TEMP/cli-build.log" --
           cargo build -p nyxid-cli
 
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
       - name: Test saved-login extension and signed package freshness
@@ -870,7 +870,7 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -905,7 +905,7 @@ jobs:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -943,7 +943,7 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 10.17.1
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -1025,7 +1025,7 @@ jobs:
         working-directory: sdk
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
@@ -1366,7 +1366,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: npm
