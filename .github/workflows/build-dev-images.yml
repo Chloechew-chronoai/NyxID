@@ -24,7 +24,7 @@ jobs:
           - component: frontend
             file: frontend/Dockerfile
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Prepare backend image memory reserve
         if: matrix.component == 'backend'

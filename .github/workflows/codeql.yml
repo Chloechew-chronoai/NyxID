@@ -27,7 +27,7 @@ jobs:
     outputs:
       languages: ${{ steps.matrix.outputs.languages }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           # The merge commit and both parents normally supply the complete diff.
           # paths-filter fetches the base SHA if it is not already available.
@@ -73,7 +73,7 @@ jobs:
         language: ${{ fromJSON(needs.changes.outputs.languages || '["actions","javascript-typescript","python","rust"]') }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Prepare Rust scope
         if: matrix.language == 'rust'

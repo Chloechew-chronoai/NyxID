@@ -45,7 +45,7 @@ jobs:
       queue: max
     timeout-minutes: 35
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           # Resolve staging's abbreviated SHAs across branches, including manual deploys.
           fetch-depth: 0
